@@ -30,7 +30,6 @@ The input files are located in `data/`:
 | `test.csv` | Unseen transactions for which predictions must be generated (986 observations). |
 | `clientes.csv` | Additional customer-level attributes (1,143 customer records). |
 | `sample_submission.csv` | Required Kaggle submission template, including the transaction identifiers. |
-| `train_clean.csv`, `test_clean.csv` | Cleaned datasets generated during data preparation, where available. |
 
 The target column is present in the training data but not in `test.csv`. Predictions are associated with transactions using the `ID` column.
 
