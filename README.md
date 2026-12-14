@@ -41,7 +41,7 @@ Project_ML/
 │   ├── train.csv
 │   ├── test.csv
 │   ├── clientes.csv
-│   ├── sample_submission.csv
+│   └── sample_submission.csv
 ├── notebooks/
 │   ├── 00_overview.ipynb
 │   ├── 01_eda.ipynb
@@ -83,13 +83,11 @@ Or on macOS/Linux:
 source .venv/bin/activate
 ```
 
-Install the libraries imported by the notebooks:
+Install the required libraries:
 
 ```bash
-python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn jupyter ipykernel
+python -m pip install -r requirements.txt
 ```
-
-These are the libraries identified in the supplied notebooks; exact package versions have not yet been pinned or independently verified in a clean environment. If the team adds a validated `requirements.txt`, replace the command above with `python -m pip install -r requirements.txt`.
 
 ## How to Run
 
@@ -97,7 +95,7 @@ These are the libraries identified in the supplied notebooks; exact package vers
 
 1. **`00_overview.ipynb` — Business Understanding.** Read the business context, prediction objective, assessment approach, and group contributions.
 2. **`01_eda.ipynb` — Exploratory Data Analysis.** Review the raw data, target distribution, missing values, invalid values, customer characteristics, and temporal patterns that inform preprocessing.
-3. **`02_pipeline.ipynb` — Data Cleaning, Classification, Additional Analyses, and Deployment.** Execute its cells from top to bottom in a fresh kernel. It contains the reusable cleaning functions, feature engineering, preprocessing and feature-selection pipelines, model comparison and tuning, evaluation, and submission generation.
+3. **`02_pipeline.ipynb` — Data Cleaning, Classification, Additional Analyses, and Deployment.** Execute its cells from top to bottom in a fresh kernel. It contains the reusable cleaning functions, feature engineering, preprocessing and feature-selection pipelines, model comparison and tuning, evaluation and submission generation.
 
 Before running the deployment export, ensure the output folder exists. From the project root:
 
@@ -181,7 +179,6 @@ The notebook checks identifier integrity, row preservation, feature availability
 - Keep the raw datasets unchanged; rerunning the submission export may overwrite `ML_Group24_Final.csv`.
 - Confirm that the final CSV committed to GitHub matches the selected Random Forest model and threshold of 0.46.
 - The Kaggle test labels are unavailable locally, so deployment checks establish submission integrity rather than predictive accuracy on unseen targets.
-- A validated, version-pinned dependency file and a complete fresh-environment run would strengthen reproducibility.
 
 ---
 
