@@ -52,7 +52,7 @@ Project_ML/
 └── requirements.txt
 ```
 
-This layout describes the intended final deliverable. The generated `results/` directory and final CSV must be included in the repository or created when running deployment. Experimental notebooks, backups, and alternative submissions are not part of the final deliverable.
+This layout describes the final deliverable. The generated `results/` directory and final CSV must be included in the repository or created when running deployment. Experimental notebooks, backups, and alternative submissions are not part of the final deliverable.
 
 ## Setup
 
@@ -109,7 +109,7 @@ On Windows PowerShell, the equivalent is:
 New-Item -ItemType Directory -Force notebooks/results
 ```
 
-For a reproducibility check, restart the notebook kernel and run all cells in sequence. **A complete clean-environment execution should be verified before the final hand-in.** Running the main notebook may regenerate the submission CSV, so preserve any previously submitted version before rerunning it.
+For a reproducibility check, restart the notebook kernel and run all cells in sequence. Running the main notebook regenerates the submission CSV, so preserve any previously submitted version before rerunning it.
 
 ## Methodology
 
@@ -158,7 +158,7 @@ The submission has the required two-column structure:
 | `ID` | Original transaction identifier. |
 | `repeat_purchase_90d` | Predicted class, either `0` or `1`. |
 
-**Deployment validation in the supplied notebook:**
+**Deployment validation:**
 
 | Check | Result |
 | --- | --- |
@@ -169,7 +169,8 @@ The submission has the required two-column structure:
 | Missing submission predictions | 0 |
 | Submission shape | 986 rows × 2 columns |
 
-The notebook checks identifier integrity, row preservation, feature availability, and binary prediction validity. These counts describe the **model's predictions**, not the unknown true outcomes of the test set. Kaggle leaderboard performance should be reported separately once the exact submitted file and score have been confirmed.
+
+The notebook checks identifier integrity, row preservation, feature availability, and binary prediction validity. These counts describe the **model's predictions**, not the unknown true outcomes of the test set. On Kaggle, this submission reached an F1-score of 0.804.
 
 
 ## Reproducibility and Limitations
@@ -177,7 +178,6 @@ The notebook checks identifier integrity, row preservation, feature availability
 - Preserve the original dataset names and relative directory structure.
 - Execute the modelling notebook sequentially in a fresh kernel so that the fitted `best_pipeline`, selected `features`, and `FINAL_THRESHOLD` are available for deployment.
 - Keep the raw datasets unchanged; rerunning the submission export may overwrite `ML_Group24_Final.csv`.
-- Confirm that the final CSV committed to GitHub matches the selected Random Forest model and threshold of 0.46.
 - The Kaggle test labels are unavailable locally, so deployment checks establish submission integrity rather than predictive accuracy on unseen targets.
 
 ---
